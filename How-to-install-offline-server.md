@@ -1,5 +1,19 @@
 # 1. install docker
-https://docs.docker.com/engine/install/
+# centos link
+https://docs.docker.com/engine/install/centos/#install-from-a-package
+
+# require rpm
+containerd.io-1.6.9-3.1.el7.x86_64.rpm        docker-ce-cli-23.0.1-1.el7.x86_64.rpm              docker-scan-plugin-0.9.0-3.el7.x86_64.rpm
+docker-buildx-plugin-0.10.2-1.el7.x86_64.rpm  docker-ce-rootless-extras-23.0.1-1.el7.x86_64.rpm
+docker-ce-23.0.1-1.el7.x86_64.rpm             docker-compose-plugin-2.6.0-3.el7.x86_64.rpm
+
+# install rpm
+yum install ./*.rpm
+or
+rpm -Uvh --nodeps *.rpm
+
+# start
+sudo systemctl start docker
 
 # 2. download this repository files as a zip file.
 https://github.com/sclab-io/docker-images/archive/refs/heads/main.zip
