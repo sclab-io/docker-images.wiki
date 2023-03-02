@@ -1,4 +1,5 @@
 # 1. install docker
+~~~bash
 # centos link
 https://docs.docker.com/engine/install/centos/#install-from-a-package
 
@@ -14,6 +15,7 @@ rpm -Uvh --nodeps *.rpm
 
 # start
 sudo systemctl start docker
+~~~
 
 # 2. download this repository files as a zip file.
 https://github.com/sclab-io/docker-images/archive/refs/heads/main.zip
