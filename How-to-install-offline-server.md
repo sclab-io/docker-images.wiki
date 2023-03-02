@@ -1,5 +1,5 @@
 # 1. install docker
-https://docs.docker.com/engine/install/binaries/#install-daemon-and-client-binaries-on-linux
+https://docs.docker.com/engine/install/
 
 # 2. download this repository files as a zip file.
 https://github.com/sclab-io/docker-images/archive/refs/heads/main.zip
