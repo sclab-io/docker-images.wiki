@@ -9,8 +9,6 @@ docker-buildx-plugin-0.10.2-1.el7.x86_64.rpm  docker-ce-rootless-extras-23.0.1-1
 docker-ce-23.0.1-1.el7.x86_64.rpm             docker-compose-plugin-2.6.0-3.el7.x86_64.rpm
 
 # install rpm
-yum install ./*.rpm
-or
 rpm -Uvh --nodeps *.rpm
 
 # start
