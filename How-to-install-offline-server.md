@@ -29,7 +29,7 @@ unzip docker-images-main.zip
 ## 5.1. install docker in your computer
 https://docs.docker.com/engine/install/
 
-## 5.2. download sclab images [in your computer]
+## 5.2. download sclab images [online pc]
 ~~~bash
 docker pull mongo:4.4 
 docker pull bytemark/smtp
@@ -41,7 +41,7 @@ docker pull sclabio/mqtt-broker:1.0.0
 docker pull sclabio/kafka-client:1.0.0
 ~~~
 
-## 5.3. convert image to tar [in your computer]
+## 5.3. convert image to tar [online pc]
 ~~~bash
 docker save -o mongo.tar mongo:4.4
 docker save -o smtp.tar bytemark/smtp
