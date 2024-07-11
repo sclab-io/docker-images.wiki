@@ -18,6 +18,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: sclab-webapp-deployment
+  namespace: default
 spec:
   replicas: 2
   selector:
@@ -61,7 +62,66 @@ spec:
           - IOT_JWT_KEY=
           - IOT_JWT_PUB_KEY=
           - SERVER_FILE_URL=https://your-domain.com
-          - METEOR_SETTINGS='{ "public": { "siteName": "SCLAB", "siteDescription": "SCLAB", "defaultLanguage": "ko", "analyticsSettings": { "Google Analytics" : {"trackingId": ""} }, "storagePath": "/data/files", "pageSize": 12, "noImg": "/static/img/no_img.png", "themeDefaultImg": "/static/img/theme_default.png", "staticFilePath": "/static", "supportName": "Support Team", "supportEmail": "support@sclab.io", "siteDomain": "yourdomain.io", "mainPrefix": "", "sso": [], "useForceSSL": false, "uploadMaxMB": 15, "editorHosts": [], "ai": { "chat": { "prompt": "Use the following pieces of context to answer the question at the end. If you do not know the answer, just say that you do not know, do not try to make up an answer.", "resPrompt": "Within the fused documents, as much as possible, That is a very detailed, helpful answer." } } }, "private": { "adminEmail": "admin@sclab.io", "adminPassword": "admin", "license": "LICENSE CODE HERE" }, "redisOplog": { "redis": { "port": 6379, "host": "redis" }, "retryIntervalMs": 10000, "mutationDefaults": { "optimistic": false, "pushToRedis": true }, "debug": false } }'
+          - name: "METEOR_SETTINGS"
+            valueFrom:
+              configMapKeyRef:
+                name: webapp-meteor-setting
+                key: settings.json
       imagePullSecrets:
       - name: sclab-ecr-sec
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: webapp-meteor-setting
+  namespace: default
+data:
+  settings.json: |
+    {
+      "public": {
+        "siteName": "SCLAB",
+        "siteDescription": "SCLAB",
+        "defaultLanguage": "ko",
+        "analyticsSettings": {
+          "Google Analytics" : {"trackingId": ""}
+        },
+        "storagePath": "/data/files",
+        "pageSize": 12,
+        "noImg": "/static/img/no_img.png",
+        "themeDefaultImg": "/static/img/theme_default.png",
+        "staticFilePath": "/static",
+        "supportName": "Support Team",
+        "supportEmail": "support@sclab.io",
+        "siteDomain": "sclab.io",
+        "mainPrefix": "",
+        "sso": [],
+        "useForceSSL": false,
+        "uploadMaxMB": 15,
+        "editorHosts": ["localhost", "127.0.0.1"],
+        "ai": {
+          "chat": {
+            "prompt": "Use the following pieces of context to answer the question at the end. If you do not know the answer, just say that you do not know, do not try to make up an answer.",
+            "resPrompt": "Within the fused documents, as much as possible, That is a very detailed, helpful answer."
+          }
+        }
+      },
+      "private": {
+        "adminEmail": "admin@sclab.io",
+        "adminPassword": "admin",
+        "license": "LICENSE CODE HERE"
+      },
+      "redisOplog": {
+        "redis": {
+          "port": 6379,
+          "host": "redis"
+        },
+        "retryIntervalMs": 10000,
+        "mutationDefaults": {
+          "optimistic": false,
+          "pushToRedis": true
+        },
+        "debug": false
+      }
+    }
 ~~~
