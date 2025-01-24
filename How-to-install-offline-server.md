@@ -33,24 +33,26 @@ https://docs.docker.com/engine/install/
 ~~~bash
 docker pull mongo:4.4 
 docker pull bytemark/smtp
-docker pull bitnami/redis:7.0.9
-docker pull sclabio/webapp:1.0.0
-docker pull sclabio/gis-process:1.0.0
-docker pull sclabio/mqtt-client:1.0.0
-docker pull sclabio/mqtt-broker:1.0.0
-docker pull sclabio/kafka-client:1.0.0
+docker pull bitnami/redis:7.4.1
+docker pull 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-webapp:latest
+docker pull 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-gis-process:latest
+docker pull 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-mqtt-client:latest
+docker pull 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-mqtt-broker:latest
+docker pull 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-kafka-client:latest
+docker pull 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-ai-service:latest
 ~~~
 
 ## 5.3. convert image to tar [online pc]
 ~~~bash
 docker save -o mongo.tar mongo:4.4
 docker save -o smtp.tar bytemark/smtp
-docker save -o redis.tar bitnami/redis:7.0.9
-docker save -o webapp.tar sclabio/webapp:1.0.0
-docker save -o gis-process.tar sclabio/gis-process:1.0.0
-docker save -o mqtt-client.tar sclabio/mqtt-client:1.0.0
-docker save -o mqtt-broker.tar sclabio/mqtt-broker:1.0.0
-docker save -o kafka-client.tar sclabio/kafka-client:1.0.0
+docker save -o redis.tar bitnami/redis:7.4.1
+docker save -o webapp.tar 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-webapp:latest
+docker save -o gis-process.tar 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-gis-process:latest
+docker save -o mqtt-client.tar 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-mqtt-client:latest
+docker save -o mqtt-broker.tar 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-mqtt-broker:latest
+docker save -o kafka-client.tar 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-kafka-client:latest
+docker save -o ai-service.tar 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-ai-service:latest
 ~~~ 
 
 ## 5.4. upload tar file to the server
@@ -65,6 +67,7 @@ docker load -i gis-process.tar
 docker load -i mqtt-client.tar
 docker load -i mqtt-broker.tar
 docker load -i kafka-client.tar
+docker load -i ai-service.tar
 ~~~
 
 ## 5.6. continue install
