@@ -34,6 +34,8 @@ https://docs.docker.com/engine/install/
 docker pull mongo:4.4 
 docker pull bytemark/smtp
 docker pull bitnami/redis:7.4.1
+docker pull qdrant/qdrant:v1.12.1
+docker pull nginx:alpine3.18
 docker pull 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-webapp:latest
 docker pull 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-gis-process:latest
 docker pull 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-mqtt-client:latest
@@ -47,6 +49,8 @@ docker pull 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-
 docker save -o mongo.tar mongo:4.4
 docker save -o smtp.tar bytemark/smtp
 docker save -o redis.tar bitnami/redis:7.4.1
+docker save -o qdrant.tar qdrant/qdrant:v1.12.1
+docker save -o nginx.tar nginx:alpine3.18
 docker save -o webapp.tar 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-webapp:latest
 docker save -o gis-process.tar 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-gis-process:latest
 docker save -o mqtt-client.tar 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-mqtt-client:latest
@@ -62,6 +66,8 @@ docker save -o ai-service.tar 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/
 docker load -i mongo.tar
 docker load -i smtp.tar
 docker load -i redis.tar
+docker load -i qdrant.tar
+docker load -i nginx.tar
 docker load -i webapp.tar
 docker load -i gis-process.tar
 docker load -i mqtt-client.tar
