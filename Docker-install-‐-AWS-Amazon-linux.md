@@ -1,5 +1,6 @@
 ~~~bash
 sudo yum update -y
+sudo yum install git -y
 
 # amazon linux 2 or
 sudo amazon-linux-extras install docker
