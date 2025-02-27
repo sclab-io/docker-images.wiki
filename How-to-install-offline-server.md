@@ -42,6 +42,7 @@ docker pull 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-
 docker pull 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-mqtt-broker:latest
 docker pull 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-kafka-client:latest
 docker pull 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-ai-service:latest
+docker pull sclabio/sclab-agent:latest
 ~~~
 
 ## 5.3. convert image to tar [online pc]
@@ -57,6 +58,7 @@ docker save -o mqtt-client.tar 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com
 docker save -o mqtt-broker.tar 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-mqtt-broker:latest
 docker save -o kafka-client.tar 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-kafka-client:latest
 docker save -o ai-service.tar 873379329511.dkr.ecr.ap-northeast-2.amazonaws.com/sclabio/onpremise-ai-service:latest
+docker save -o agent.tar sclabio/sclab-agent:latest
 ~~~ 
 
 ## 5.4. upload tar file to the server
@@ -74,6 +76,7 @@ docker load -i mqtt-client.tar
 docker load -i mqtt-broker.tar
 docker load -i kafka-client.tar
 docker load -i ai-service.tar
+docker load -i agent.tar
 ~~~
 
 ## 5.6. continue install
