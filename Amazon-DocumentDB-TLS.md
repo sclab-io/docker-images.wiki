@@ -262,3 +262,6 @@ mkdir -p data
 cp global-bundle.pem ./data/global-bundle.pem
 ~~~
 
+### sample MONGO_URL
+mongodb://sclab:<insertYourPassword>@docdb-2025-02-27-16-25-01.cluster-c31kwq5bxmah.ap-northeast-2.docdb.amazonaws.com:27017/?tls=true&tlsCAFile=/data/global-bundle.pem&replicaSet=rs0&readPreference=secondaryPreferred&retryWrites=false
+
